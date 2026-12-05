@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: jaffle_shop
+    schema: main
+    tables:
+      - name: customers
+        identifier: raw_customers
+
+      - name: orders
+        identifier: raw_orders
+        config:
+          loaded_at_field: loaded_at
+          freshness:
+            warn_after:
+              count: 24
+              period: hour
+            error_after:
+              count: 25
+              period: hour
+
+  - name: stripe
+    schema: main
+    tables:
+      - name: payment
+        identifier: raw_payments
